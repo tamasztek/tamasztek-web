@@ -3,6 +3,8 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import logo from "../../assets/renewd/logo.png";
 import arrowIcon from "../../assets/renewd/arrow-icon.svg";
 import facebookLogo from "../../assets/renewd/facebook_logo.png";
+import bgaLogo from "../../assets/renewd/bga-alap-logo.webp";
+import kormanyLogo from "../../assets/renewd/kormany-tamogatas-logo.webp";
 import { useDonationModal } from "../ui/donationModalContext";
 import "./NavbarRenewd.css";
 
@@ -37,9 +39,25 @@ function NavbarRenewd() {
   return (
     <header className={`navbar-renewd${open ? " navbar-renewd--open" : ""}`}>
       <div className="navbar-renewd__inner">
-        <a href="/" className="navbar-renewd__logo" aria-label="Támaszték">
-          <img src={logo} alt="Támaszték logo" />
-        </a>
+        <div className="navbar-renewd__brand">
+          <a href="/" className="navbar-renewd__logo" aria-label="Támaszték">
+            <img src={logo} alt="Támaszték logo" />
+          </a>
+          <img
+            src={bgaLogo}
+            alt="Bethlen Gábor Alap"
+            className="navbar-renewd__sponsor"
+            width={196}
+            height={192}
+          />
+          <img
+            src={kormanyLogo}
+            alt="Készült a Magyar kormány támogatásával – Társadalmi Kapcsolatokért és Kultúráért Felelős Minisztérium"
+            className="navbar-renewd__sponsor"
+            width={219}
+            height={192}
+          />
+        </div>
         <nav className="navbar-renewd__menu">
           {menuItems.map((item) =>
             item.href.startsWith("#") ? (

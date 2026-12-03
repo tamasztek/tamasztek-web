@@ -10,13 +10,27 @@
 .navbar-renewd__inner {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 253px;
+    justify-content: space-between;
+    gap: 40px;
     height: 100%;
     max-width: 1440px;
     margin: 0 auto;
     padding: 5px 60px 5px 90px;
     box-sizing: border-box;
+}
+
+.navbar-renewd__brand {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-shrink: 0;
+}
+
+.navbar-renewd__sponsor {
+    display: block;
+    height: 60px;
+    width: auto;
+    object-fit: contain;
 }
 
 .navbar-renewd__logo {
@@ -114,6 +128,19 @@
         padding: 5px 20px;
     }
 
+    .navbar-renewd__brand {
+        gap: 10px;
+    }
+
+    .navbar-renewd__logo {
+        width: 40px;
+        height: 47px;
+    }
+
+    .navbar-renewd__sponsor {
+        height: 40px;
+    }
+
     .navbar-renewd__menu {
         display: flex;
         position: absolute;
@@ -203,5 +230,24 @@
 
     .navbar-renewd--open .navbar-renewd__toggle span:nth-child(3) {
         transform: translateY(-7px) rotate(-45deg);
+    }
+}
+
+@media (max-width: 360px) {
+    .navbar-renewd__inner {
+        padding: 5px 12px;
+    }
+
+    .navbar-renewd__brand {
+        gap: 8px;
+    }
+
+    .navbar-renewd__actions {
+        gap: 8px;
+    }
+
+    .navbar-renewd__social {
+        width: 30px;
+        height: 30px;
     }
 }
