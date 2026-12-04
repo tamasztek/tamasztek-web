@@ -10,13 +10,52 @@
 .navbar-renewd__inner {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 253px;
+    justify-content: space-between;
+    gap: 34px;
     height: 100%;
     max-width: 1440px;
     margin: 0 auto;
     padding: 5px 60px 5px 90px;
     box-sizing: border-box;
+}
+
+.navbar-renewd__brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.navbar-renewd__sponsors {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-left: 22px;
+}
+
+/* Függőleges elválasztó a Támaszték logó és a támogatói logók között. */
+.navbar-renewd__sponsors::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 1px;
+    height: 44px;
+    background: var(--rd-color-border);
+    transform: translateY(-50%);
+}
+
+.navbar-renewd__sponsor {
+    display: block;
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* A széles NEA logó miatt a 2-3. logó közé nagyobb köz kell az egyensúlyhoz. */
+.navbar-renewd__sponsor:last-child {
+    margin-left: 20px;
 }
 
 .navbar-renewd__logo {
@@ -35,7 +74,7 @@
 .navbar-renewd__menu {
     display: flex;
     align-items: center;
-    gap: 50px;
+    gap: 24px;
     flex-shrink: 0;
 }
 
@@ -82,7 +121,7 @@
 .navbar-renewd__actions {
     display: inline-flex;
     align-items: center;
-    gap: 32px;
+    gap: 24px;
     flex-shrink: 0;
 }
 
@@ -108,16 +147,73 @@
 /* ---------- Mobile ---------- */
 
 @media (max-width: 768px) {
+    /* Felső sor: Támaszték logó + FB + hamburger.
+       Alatta teljes szélességű sáv a támogatói logóknak. */
+    .navbar-renewd {
+        height: auto;
+    }
+
     .navbar-renewd__inner {
+        flex-wrap: wrap;
         justify-content: space-between;
         gap: 0;
-        padding: 5px 20px;
+        height: auto;
+        padding: 0 20px;
+    }
+
+    .navbar-renewd__brand {
+        display: contents;
+    }
+
+    .navbar-renewd__logo {
+        order: 1;
+        width: 50px;
+        height: 59px;
+    }
+
+    .navbar-renewd__actions {
+        order: 2;
+        min-height: 70px;
+    }
+
+    /* 3 oszlopos grid: a középső (Miniszterelnökség / címer) logó
+       mértanilag középen van, a NEA és a BGA hozzá simul. */
+    .navbar-renewd__sponsors {
+        order: 3;
+        flex-basis: 100%;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 16px;
+        padding: 8px 0 10px;
+        border-top: 1px solid var(--rd-color-border);
+    }
+
+    .navbar-renewd__sponsors::before {
+        display: none;
+    }
+
+    .navbar-renewd__sponsor {
+        height: 36px;
+        max-width: 100%;
+    }
+
+    /* NEA a Támaszték logóval, BGA a hamburger vonalaival egy vonalban
+       (a toggle 9px-es belső paddingje miatt ennyivel beljebb). */
+    .navbar-renewd__sponsor:first-child {
+        justify-self: start;
+    }
+
+    .navbar-renewd__sponsor:last-child {
+        justify-self: end;
+        margin-left: 0;
+        margin-right: 9px;
     }
 
     .navbar-renewd__menu {
         display: flex;
         position: absolute;
-        top: 80px;
+        top: 100%;
         left: 0;
         right: 0;
         flex-direction: column;
@@ -203,5 +299,19 @@
 
     .navbar-renewd--open .navbar-renewd__toggle span:nth-child(3) {
         transform: translateY(-7px) rotate(-45deg);
+    }
+}
+
+@media (max-width: 360px) {
+    .navbar-renewd__inner {
+        padding: 0 12px;
+    }
+
+    .navbar-renewd__sponsors {
+        gap: 12px;
+    }
+
+    .navbar-renewd__sponsor {
+        height: 32px;
     }
 }
