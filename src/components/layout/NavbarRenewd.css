@@ -175,12 +175,15 @@
         max-width: 100%;
     }
 
+    /* NEA a Támaszték logóval, BGA a hamburger vonalaival egy vonalban
+       (a toggle 9px-es belső paddingje miatt ennyivel beljebb). */
     .navbar-renewd__sponsor:first-child {
-        justify-self: end;
+        justify-self: start;
     }
 
     .navbar-renewd__sponsor:last-child {
-        justify-self: start;
+        justify-self: end;
+        margin-right: 9px;
     }
 
     .navbar-renewd__menu {
